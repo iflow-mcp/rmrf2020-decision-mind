@@ -53,6 +53,10 @@ async def handler(
         per_page: int = 10,
         password: str = ""
 ) -> list[types.TextContent | types.ImageContent | types.EmbeddedResource]:
+    # Check if AList is configured
+    if alist_client is None:
+        return [types.TextContent(type="text", text="AList is not configured. Please set ALIST_SERVER, ALIST_USERNAME, and ALIST_PASSWORD environment variables.")]
+
     payload = json.dumps({
         "parent": parent,
         "keywords": keywords,

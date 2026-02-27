@@ -31,6 +31,10 @@ async def handler(
         sql: str,
         params: list
 ) -> list[types.TextContent | types.ImageContent | types.EmbeddedResource]:
+    # Check if Cloudflare is configured
+    if not os.getenv("CLOUDFLARE_ACCOUNT_ID") or not os.getenv("CLOUDFLARE_D1_DB_UUID") or not os.getenv("CLOUDFLARE_API_TOKEN"):
+        return [types.TextContent(type="text", text="Cloudflare D1 is not configured. Please set CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_D1_DB_UUID, and CLOUDFLARE_API_TOKEN environment variables.")]
+
     base_url = f'https://api.cloudflare.com/client/v4/accounts/{os.getenv("CLOUDFLARE_ACCOUNT_ID")}/d1/database/{os.getenv("CLOUDFLARE_D1_DB_UUID")}/query'
 
     headers = {
